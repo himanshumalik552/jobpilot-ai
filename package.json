@@ -1,0 +1,36 @@
+{
+  "name": "jobpilot-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "JobPilot AI - Legal job discovery, ATS resume tailoring, and assisted apply assistant",
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @jobpilot/api --filter @jobpilot/web dev",
+    "dev:api": "pnpm --filter @jobpilot/api dev",
+    "dev:web": "pnpm --filter @jobpilot/web dev",
+    "build": "pnpm --filter @jobpilot/api build && pnpm --filter @jobpilot/web build",
+    "build:api": "pnpm --filter @jobpilot/api build",
+    "build:web": "pnpm --filter @jobpilot/web build",
+    "test": "pnpm --filter @jobpilot/api test && pnpm --filter @jobpilot/web test",
+    "test:api": "pnpm --filter @jobpilot/api test",
+    "test:e2e": "pnpm --filter @jobpilot/api test:e2e",
+    "test:web": "pnpm --filter @jobpilot/web test",
+    "typecheck": "pnpm --filter @jobpilot/api typecheck && pnpm --filter @jobpilot/web typecheck",
+    "lint": "pnpm --filter @jobpilot/api lint && pnpm --filter @jobpilot/web lint",
+    "generate:api": "pnpm --filter @jobpilot/web generate:api",
+    "openapi:export": "pnpm --filter @jobpilot/api openapi:export",
+    "db:migrate": "pnpm --filter @jobpilot/api migration:run",
+    "db:revert": "pnpm --filter @jobpilot/api migration:revert",
+    "docker:up": "docker compose up -d postgres redis",
+    "docker:up:all": "docker compose up --build -d",
+    "docker:down": "docker compose down"
+  },
+  "dependencies": {
+    "@neon/config": "^1.20.0",
+    "@neon/env": "^2.2.1"
+  }
+}
