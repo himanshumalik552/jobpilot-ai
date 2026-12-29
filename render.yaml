@@ -69,7 +69,7 @@ services:
       - key: CORS_ORIGINS
         value: https://web-kohl-alpha-85.vercel.app,http://localhost:5173,http://127.0.0.1:5173
       - key: GOOGLE_CLIENT_ID
-        sync: false
+        value: 684693353416-6kkmc6bjurtil60tmnm854aosk3altge.apps.googleusercontent.com
       - key: S3_ENDPOINT
         sync: false
       - key: S3_ACCESS_KEY_ID
