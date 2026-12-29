@@ -20,7 +20,7 @@ async function bootstrap() {
   const corsOrigins = config
     .get('CORS_ORIGINS', { infer: true })
     .split(',')
-    .map((origin) => origin.trim())
+    .map((origin) => origin.trim().replace(/\/+$/, ''))
     .filter(Boolean);
 
   app.enableCors({

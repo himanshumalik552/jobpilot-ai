@@ -63,11 +63,11 @@ services:
       - key: DATABASE_URL
         sync: false
       - key: FRONTEND_URL
-        sync: false
+        value: https://web-kohl-alpha-85.vercel.app
       - key: API_PUBLIC_URL
         sync: false
       - key: CORS_ORIGINS
-        sync: false
+        value: https://web-kohl-alpha-85.vercel.app,http://localhost:5173,http://127.0.0.1:5173
       - key: GOOGLE_CLIENT_ID
         sync: false
       - key: S3_ENDPOINT
