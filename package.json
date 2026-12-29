@@ -15,6 +15,8 @@
     "build": "pnpm --filter @jobpilot/api build && pnpm --filter @jobpilot/web build",
     "build:api": "pnpm --filter @jobpilot/api build",
     "build:web": "pnpm --filter @jobpilot/web build",
+    "start": "node apps/api/dist/main.js",
+    "start:api": "node apps/api/dist/main.js",
     "test": "pnpm --filter @jobpilot/api test && pnpm --filter @jobpilot/web test",
     "test:api": "pnpm --filter @jobpilot/api test",
     "test:e2e": "pnpm --filter @jobpilot/api test:e2e",

@@ -15,9 +15,12 @@ export const envSchema = z
     PORT: z.coerce.number().int().min(1).max(65535).default(3000),
     APP_NAME: z.string().default('JobPilot AI'),
 
-    FRONTEND_URL: z.string().url().default('http://localhost:5173'),
-    API_PUBLIC_URL: z.string().url().default('http://localhost:3000'),
-    CORS_ORIGINS: z.string().default('http://localhost:5173,http://127.0.0.1:5173'),
+    FRONTEND_URL: z.preprocess(emptyToUndefined, z.string().url().default('http://localhost:5173')),
+    API_PUBLIC_URL: z.preprocess(emptyToUndefined, z.string().url().default('http://localhost:3000')),
+    CORS_ORIGINS: z.preprocess(
+      emptyToUndefined,
+      z.string().default('http://localhost:5173,http://127.0.0.1:5173'),
+    ),
 
     DATABASE_URL: z.string().min(1, 'DATABASE_URL is required'),
     DATABASE_URL_UNPOOLED: z.preprocess(emptyToUndefined, z.string().optional()),

@@ -21,5 +21,10 @@ export function buildTypeOrmOptions(
     migrations: [join(__dirname, '..', 'database', 'migrations', '*{.ts,.js}')],
     ssl: ssl ? { rejectUnauthorized: false } : false,
     logging,
+    retryAttempts: 5,
+    retryDelay: 3000,
+    extra: {
+      connectionTimeoutMillis: 10_000,
+    },
   };
 }

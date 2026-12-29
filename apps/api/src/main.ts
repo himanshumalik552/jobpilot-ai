@@ -50,9 +50,13 @@ async function bootstrap() {
   });
 
   const port = config.get('PORT', { infer: true });
-  await app.listen(port);
-  logger.log(`JobPilot AI API listening on http://localhost:${port}/api`);
-  logger.log(`Swagger UI available at http://localhost:${port}/api/docs`);
+  await app.listen(port, '0.0.0.0');
+  logger.log(`JobPilot AI API listening on http://0.0.0.0:${port}/api`);
+  logger.log(`Swagger UI available at http://0.0.0.0:${port}/api/docs`);
 }
 
-void bootstrap();
+bootstrap().catch((error: unknown) => {
+  const message = error instanceof Error ? (error.stack ?? error.message) : String(error);
+  console.error(`Fatal startup error: ${message}`);
+  process.exit(1);
+});
