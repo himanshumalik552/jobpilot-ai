@@ -202,6 +202,12 @@ export class AuthService {
     return this.toUserDto(user);
   }
 
+  getPublicConfig(): { googleClientId: string | null } {
+    return {
+      googleClientId: this.config.get('GOOGLE_CLIENT_ID', { infer: true }) ?? null,
+    };
+  }
+
   getRefreshCookieOptions() {
     const secure = this.config.get('COOKIE_SECURE', { infer: true });
     const maxAgeMs = this.parseDurationMs(

@@ -3,7 +3,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://jobpilot-api.onrender.com/api/:path*"
+      "destination": "https://jobpilot-ai-4jww.onrender.com/api/:path*"
     },
     {
       "source": "/(.*)",

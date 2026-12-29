@@ -39,3 +39,11 @@ export class MessageResponseDto {
   @ApiProperty({ example: 'Signed out successfully' })
   message: string;
 }
+
+export class AuthConfigResponseDto {
+  @ApiPropertyOptional({
+    nullable: true,
+    description: 'Public Google OAuth2 Client ID (null when Google sign-in is disabled)',
+  })
+  googleClientId: string | null;
+}

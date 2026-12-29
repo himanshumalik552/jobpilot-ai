@@ -15,6 +15,7 @@ export * from './applicationsControllerListParams';
 export * from './applicationsControllerListStatus';
 export * from './assistedApplyReviewDto';
 export * from './atsReportDto';
+export * from './authConfigResponseDto';
 export * from './authResponseDto';
 export * from './authUserDto';
 export * from './authUserDtoAuthProvider';

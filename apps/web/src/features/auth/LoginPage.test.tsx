@@ -12,6 +12,7 @@ vi.mock('../../api/generated/auth/auth', () => ({
   authControllerRegister: vi.fn(),
   authControllerGoogle: vi.fn(),
   authControllerLogout: vi.fn(),
+  useAuthControllerGetConfig: () => ({ data: { googleClientId: null }, isLoading: false }),
 }));
 
 describe('LoginPage', () => {

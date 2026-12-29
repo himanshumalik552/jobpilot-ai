@@ -14,7 +14,12 @@ import { CurrentUser, type AuthenticatedUser } from '../../common/decorators/cur
 import { Public } from '../../common/decorators/public.decorator';
 import { ApiErrorResponseDto } from '../../common/dto/api-error.dto';
 import { AuthService, REFRESH_COOKIE_NAME } from './auth.service';
-import { AuthResponseDto, AuthUserDto, MessageResponseDto } from './dto/auth-response.dto';
+import {
+  AuthConfigResponseDto,
+  AuthResponseDto,
+  AuthUserDto,
+  MessageResponseDto,
+} from './dto/auth-response.dto';
 import { GoogleAuthDto } from './dto/google-auth.dto';
 import { LoginDto } from './dto/login.dto';
 import { RefreshTokenDto } from './dto/refresh-token.dto';
@@ -24,6 +29,14 @@ import { RegisterDto } from './dto/register.dto';
 @Controller('auth')
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
+
+  @Public()
+  @Get('config')
+  @ApiOperation({ summary: 'Return public auth configuration (such as Google OAuth client ID)' })
+  @ApiOkResponse({ type: AuthConfigResponseDto })
+  getConfig(): AuthConfigResponseDto {
+    return this.authService.getPublicConfig();
+  }
 
   @Public()
   @Post('register')

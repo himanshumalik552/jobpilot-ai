@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Box, Button, Typography } from '@mui/material';
 import GoogleIcon from '@mui/icons-material/Google';
+import { useAuthControllerGetConfig } from '../../api/generated/auth/auth';
 
 declare global {
   interface Window {
@@ -26,18 +27,28 @@ interface GoogleSignInButtonProps {
   disabled?: boolean;
 }
 
-const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID?.trim();
+const BUILD_TIME_GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID?.trim() || '';
 
 export function GoogleSignInButton({ onCredential, disabled }: GoogleSignInButtonProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const configQuery = useAuthControllerGetConfig({
+    query: {
+      enabled: !BUILD_TIME_GOOGLE_CLIENT_ID,
+      staleTime: 5 * 60_000,
+      retry: 1,
+    },
+  });
+
+  const googleClientId =
+    BUILD_TIME_GOOGLE_CLIENT_ID || configQuery.data?.googleClientId?.trim() || '';
 
   useEffect(() => {
-    if (!GOOGLE_CLIENT_ID || !containerRef.current) return;
+    if (!googleClientId || !containerRef.current) return;
 
     const init = () => {
       if (!window.google?.accounts?.id || !containerRef.current) return;
       window.google.accounts.id.initialize({
-        client_id: GOOGLE_CLIENT_ID,
+        client_id: googleClientId,
         callback: (res) => {
           if (res.credential) onCredential(res.credential);
         },
@@ -55,7 +66,11 @@ export function GoogleSignInButton({ onCredential, disabled }: GoogleSignInButto
       'script[src="https://accounts.google.com/gsi/client"]',
     );
     if (existing) {
-      init();
+      if (window.google?.accounts?.id) {
+        init();
+      } else {
+        existing.addEventListener('load', init, { once: true });
+      }
       return;
     }
 
@@ -65,17 +80,23 @@ export function GoogleSignInButton({ onCredential, disabled }: GoogleSignInButto
     script.defer = true;
     script.onload = init;
     document.body.appendChild(script);
-  }, [onCredential]);
+  }, [googleClientId, onCredential]);
 
-  if (!GOOGLE_CLIENT_ID) {
+  if (!googleClientId) {
     return (
       <Box>
         <Button fullWidth variant="outlined" startIcon={<GoogleIcon />} disabled>
           Continue with Google
         </Button>
-        <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 0.75, textAlign: 'center' }}>
-          Set VITE_GOOGLE_CLIENT_ID and GOOGLE_CLIENT_ID to enable Google sign-in.
-        </Typography>
+        {!configQuery.isLoading ? (
+          <Typography
+            variant="caption"
+            color="text.secondary"
+            sx={{ display: 'block', mt: 0.75, textAlign: 'center' }}
+          >
+            Google sign-in is unavailable right now.
+          </Typography>
+        ) : null}
       </Box>
     );
   }

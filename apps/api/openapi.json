@@ -33,6 +33,28 @@
         ]
       }
     },
+    "/api/auth/config": {
+      "get": {
+        "operationId": "AuthController_getConfig",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthConfigResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Return public auth configuration (such as Google OAuth client ID)",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
     "/api/auth/register": {
       "post": {
         "operationId": "AuthController_register",
@@ -1850,6 +1872,16 @@
           "app",
           "timestamp"
         ]
+      },
+      "AuthConfigResponseDto": {
+        "type": "object",
+        "properties": {
+          "googleClientId": {
+            "type": "string",
+            "nullable": true,
+            "description": "Public Google OAuth2 Client ID (null when Google sign-in is disabled)"
+          }
+        }
       },
       "RegisterDto": {
         "type": "object",
