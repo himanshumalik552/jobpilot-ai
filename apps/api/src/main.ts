@@ -17,11 +17,17 @@ async function bootstrap() {
   app.use(helmet());
   app.use(cookieParser());
 
-  const corsOrigins = config
-    .get('CORS_ORIGINS', { infer: true })
-    .split(',')
-    .map((origin) => origin.trim().replace(/\/+$/, ''))
-    .filter(Boolean);
+  const frontendOrigin = config.get('FRONTEND_URL', { infer: true }).trim().replace(/\/+$/, '');
+  const corsOrigins = Array.from(
+    new Set([
+      ...config
+        .get('CORS_ORIGINS', { infer: true })
+        .split(',')
+        .map((origin) => origin.trim().replace(/\/+$/, ''))
+        .filter(Boolean),
+      frontendOrigin,
+    ]),
+  );
 
   app.enableCors({
     origin: corsOrigins,
